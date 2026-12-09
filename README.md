@@ -60,9 +60,12 @@ The merge happens on a common grid and clock. Boat speed comes from the wind *re
 ## Routing: isochrones and the planning tools
 
 <img src="media/current.jpg" width="49%" alt="Current speed layer with current arrows"> <img src="media/wind.jpg" width="49%" alt="HRRR 10 m wind layer">
-<img src="media/upwind_sog.jpg" width="49%" alt="Upwind speed over ground on course 1's windward leg"> <img src="media/downwind_sog.jpg" width="49%" alt="Downwind speed over ground on course 1's leeward leg">
 
-*Top: current speed and the HRRR 10 m wind. Bottom: speed over ground on course 1, upwind to the windward mark (left) and downwind on the leeward leg (right), with wind, current and the J/105 polar combined. Brighter is faster, and the numbered dots are minutes along the fastest route.*
+*Current speed and the HRRR 10 m wind.*
+
+<img src="media/beat_3treepoint.jpg" width="49%" alt="Course 11, West Point to 3 Tree Point: 13 tacks on the upwind SOG map"> <img src="media/run_scatchet.jpg" width="49%" alt="Course 10, West Point to Scatchet Head: 11 gybes on the downwind SOG map">
+
+*Left: course 11's beat from West Point to 3 Tree Point on the upwind speed-over-ground map. Into a 17 kn southerly, the fastest route works 13 tacks to stay in the fastest water along the east side of the Sound: 16.2 nm sailed for 13.0 nm straight, 2 h 32 m. Right: course 10's run from West Point to Scatchet Head on the downwind map. Eleven gybes keep the boat in the bright band of wind and favourable current, 1 h 41 m for 14.8 nm. Brighter is faster, and the numbers on the route are minutes.*
 
 **Isochrone routing** is how offshore routing software such as Expedition, PredictWind and qtVlm plans a passage. From the start, work out everywhere the boat could be after one time step on every heading. Keep only the outer edge, the isochrone, and step again from it until you reach the mark. Tracing back through the steps gives the fastest route.
 
@@ -75,6 +78,9 @@ Those tools are built for ocean passages with a single weather file. This race i
   - The router can plan through one shift pattern, or run **Monte Carlo races** (100 by default) to see which side of the course wins most often.
   - A **27-wind sweep** reruns the routing for 27 different winds.
 - **Route cost and forced via points:** the time lost by going anywhere other than the fastest route. You can click points the route must pass and see the cost of each one.
+
+![Course 8, Scatchet Head to the finish: the fastest route crosses to the Kingston shore and back, 5 tacks](media/beat_scatchet.jpg)
+*Course 8's 13 nm beat home from Scatchet Head. Instead of short-tacking the rhumb line, the router takes long boards: across to the west shore first, then back, in 5 tacks. 16.2 nm sailed, 2 h 33 m.*
 
 ### Simulating many starts
 
