@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0969da"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8c959f"/></marker></defs>
+<rect width="1200" height="560" fill="#fff"/>
+<text x="16" y="30" font-size="12" font-weight="600" fill="#59636e" text-anchor="start">1 · Sources</text>
+<text x="316" y="30" font-size="12" font-weight="600" fill="#59636e" text-anchor="start">2 · Processing</text>
+<text x="652" y="30" font-size="12" font-weight="600" fill="#59636e" text-anchor="start">3 · Merged</text>
+<text x="912" y="30" font-size="12" font-weight="600" fill="#59636e" text-anchor="start">4 · Planning tools</text>
+<rect x="16" y="48" width="250" height="96" rx="8" fill="#fff" stroke="#d0d7de" stroke-width="1"/>
+<text x="28" y="70" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Chart and depth</text>
+<text x="28" y="88" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">NOAA ENC chart cells</text>
+<text x="28" y="104" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">NOAA NCEI 1″ elevation model</text>
+<rect x="316" y="48" width="280" height="96" rx="8" fill="#fff" stroke="#d0d7de" stroke-width="1"/>
+<text x="328" y="70" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Chart layers + depth grid</text>
+<text x="328" y="88" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">Land, shoals, buoys, lights,</text>
+<text x="328" y="104" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">traffic lanes; 30 m depth grid</text>
+<text x="328" y="120" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">matched to soundings (±2 ft)</text>
+<path d="M266 96 C291.0 96 291.0 96 312 96" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M596 96 C624.0 96 624.0 280 648 280" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="16" y="170" width="250" height="96" rx="8" fill="#fff" stroke="#d0d7de" stroke-width="1"/>
+<text x="28" y="192" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Currents</text>
+<text x="28" y="210" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">NOAA CO-OPS predictions, 15 stns</text>
+<text x="28" y="226" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">NOAA Salish Sea model (SSCOFS)</text>
+<rect x="316" y="170" width="280" height="96" rx="8" fill="#fff" stroke="#d0d7de" stroke-width="1"/>
+<text x="328" y="192" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Tidal current field</text>
+<text x="328" y="210" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">43,528 model cells → 12 spatial</text>
+<text x="328" y="226" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">modes driven by 4 stations; live</text>
+<text x="328" y="242" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">model run stored as a correction</text>
+<path d="M266 218 C291.0 218 291.0 218 312 218" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M596 218 C624.0 218 624.0 280 648 280" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="16" y="292" width="250" height="96" rx="8" fill="#fff" stroke="#d0d7de" stroke-width="1"/>
+<text x="28" y="314" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Wind</text>
+<text x="28" y="332" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">NOAA HRRR 3 km (10 m, 80 m)</text>
+<text x="28" y="348" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">NOAA GFS 0.25° · NWS hourly</text>
+<rect x="316" y="292" width="280" height="96" rx="8" fill="#fff" stroke="#d0d7de" stroke-width="1"/>
+<text x="328" y="314" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Wind fields</text>
+<text x="328" y="332" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">Wind fields every 15 min, shear</text>
+<text x="328" y="348" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">speed and angle; each source</text>
+<text x="328" y="364" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">scored against local stations</text>
+<path d="M266 340 C291.0 340 291.0 340 312 340" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M596 340 C624.0 340 624.0 280 648 280" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="16" y="414" width="250" height="96" rx="8" fill="#fff" stroke="#d0d7de" stroke-width="1"/>
+<text x="28" y="436" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Boat and course</text>
+<text x="28" y="454" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">ORC certificate (J/105)</text>
+<text x="28" y="470" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">Sailing instructions, Appendix A</text>
+<rect x="316" y="414" width="280" height="96" rx="8" fill="#fff" stroke="#d0d7de" stroke-width="1"/>
+<text x="328" y="436" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Polar + routed courses</text>
+<text x="328" y="454" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">J/105 speed polar; 12 courses</text>
+<text x="328" y="470" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">routed around water under 15 ft</text>
+<path d="M266 462 C291.0 462 291.0 462 312 462" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M596 462 C624.0 462 624.0 280 648 280" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="652" y="196" width="210" height="168" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="668" y="222" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">One time-indexed field</text>
+<text x="668" y="244" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">depth · current · wind</text>
+<text x="668" y="261" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">at every point on the</text>
+<text x="668" y="278" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">race area, every 15 min,</text>
+<text x="668" y="295" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">13–15 Nov 2026,</text>
+<text x="668" y="312" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">plus boat speed from</text>
+<text x="668" y="329" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">the polar</text>
+<rect x="912" y="58" width="270" height="64" rx="8" fill="#fff" stroke="#0969da" stroke-width="1.5"/>
+<text x="924" y="80" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Interactive plotter</text>
+<text x="924" y="98" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">11 map layers, time bar</text>
+<path d="M862 280 C887.0 280 887.0 90 908 90" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="912" y="154" width="270" height="64" rx="8" fill="#fff" stroke="#0969da" stroke-width="1.5"/>
+<text x="924" y="176" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Isochrone router</text>
+<text x="924" y="194" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">fastest route, 6 s per tack</text>
+<path d="M862 280 C887.0 280 887.0 186 908 186" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="912" y="250" width="270" height="64" rx="8" fill="#fff" stroke="#0969da" stroke-width="1.5"/>
+<text x="924" y="272" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Monte Carlo races</text>
+<text x="924" y="290" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">random wind shifts, ±6°</text>
+<path d="M862 280 C887.0 280 887.0 282 908 282" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="912" y="346" width="270" height="64" rx="8" fill="#fff" stroke="#0969da" stroke-width="1.5"/>
+<text x="924" y="368" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Tack rule</text>
+<text x="924" y="386" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">stochastic dynamic programming</text>
+<path d="M862 280 C887.0 280 887.0 378 908 378" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="912" y="442" width="270" height="64" rx="8" fill="#fff" stroke="#0969da" stroke-width="1.5"/>
+<text x="924" y="464" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">One-page PDF</text>
+<text x="924" y="482" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">courses + GFS/HRRR forecast</text>
+<path d="M862 280 C887.0 280 887.0 474 908 474" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#b)"/>
+<text x="16" y="546" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">All sources are public NOAA, NWS and ORC data. Built to prepare for the regatta.</text>
+</svg>

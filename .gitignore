@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+data/raw/sscofs/
+data/raw/ncei_dem_1arcsec.tif
