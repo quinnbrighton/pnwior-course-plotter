@@ -31,6 +31,7 @@
 <text x="28" y="314" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Wind</text>
 <text x="28" y="332" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">NOAA HRRR 3 km (10 m, 80 m)</text>
 <text x="28" y="348" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">NOAA GFS 0.25° · NWS hourly</text>
+<text x="28" y="364" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">UW WRF 1.33 km (digitised from maps)</text>
 <rect x="316" y="292" width="280" height="96" rx="8" fill="#fff" stroke="#d0d7de" stroke-width="1"/>
 <text x="328" y="314" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Wind fields</text>
 <text x="328" y="332" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">Wind fields every 15 min, shear</text>
@@ -66,15 +67,15 @@
 <path d="M862 280 C887.0 280 887.0 186 908 186" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#b)"/>
 <rect x="912" y="250" width="270" height="64" rx="8" fill="#fff" stroke="#0969da" stroke-width="1.5"/>
 <text x="924" y="272" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Monte Carlo races</text>
-<text x="924" y="290" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">random wind shifts, ±6°</text>
+<text x="924" y="290" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">27 starting winds, random shifts</text>
 <path d="M862 280 C887.0 280 887.0 282 908 282" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#b)"/>
 <rect x="912" y="346" width="270" height="64" rx="8" fill="#fff" stroke="#0969da" stroke-width="1.5"/>
-<text x="924" y="368" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Tack rule</text>
-<text x="924" y="386" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">stochastic dynamic programming</text>
+<text x="924" y="368" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">Speed-over-ground maps</text>
+<text x="924" y="386" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">upwind and downwind, with current</text>
 <path d="M862 280 C887.0 280 887.0 378 908 378" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#b)"/>
 <rect x="912" y="442" width="270" height="64" rx="8" fill="#fff" stroke="#0969da" stroke-width="1.5"/>
 <text x="924" y="464" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">One-page PDF</text>
 <text x="924" y="482" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">courses + GFS/HRRR forecast</text>
 <path d="M862 280 C887.0 280 887.0 474 908 474" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#b)"/>
-<text x="16" y="546" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">All sources are public NOAA, NWS and ORC data. Built to prepare for the regatta.</text>
+<text x="16" y="546" font-size="12" font-weight="400" fill="#59636e" text-anchor="start">Sources are public NOAA, NWS, UW and ORC data. Built to prepare for the regatta.</text>
 </svg>

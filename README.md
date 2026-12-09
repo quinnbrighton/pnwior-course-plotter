@@ -20,8 +20,8 @@ The local teams sail this water all year, and home-field advantage at a venue li
 
 - **All 12 courses** from the sailing instructions on a NOAA chart, routed around land and water under 15 ft.
 - **A time bar** across the regatta days in 15-minute steps. Current, wind and every derived map update together.
-- **11 map layers:** current, wind at 10 m and 80 m, wind shear, upwind and downwind speed over ground, route cost, excursion gain, tack heatmap and tack rule.
-- **Routing:** the fastest route for each leg by isochrones, Monte Carlo races through random wind shifts, and a tack rule from stochastic dynamic programming.
+- **Map layers:** current, wind at 10 m and 80 m, wind shear, upwind and downwind speed over ground, route cost and excursion gain.
+- **Routing:** the fastest route for each leg by isochrones, and Monte Carlo races through different starting winds and random wind shifts.
 - **A one-page PDF** of the twelve courses with the GFS and HRRR forecast for the race days.
 
 ---
@@ -30,7 +30,7 @@ The local teams sail this water all year, and home-field advantage at a venue li
 
 ![Pipeline: four groups of public sources are processed and merged into one time-indexed field of depth, current and wind, which drives the planning tools](media/pipeline.svg)
 
-Every source is public NOAA, NWS or ORC data. The work was turning them into one consistent field you could ask "what's the depth, current and wind here, at this time?", for any point on the race area.
+Every source is public: NOAA, NWS, the University of Washington and ORC. The work was turning them into one consistent field you could ask "what's the depth, current and wind here, at this time?", for any point on the race area.
 
 ### Chart and depth
 - **NOAA ENC chart cells:** extracted land, shoal areas, buoys, lights, hazards and traffic lanes.
@@ -45,6 +45,7 @@ Every source is public NOAA, NWS or ORC data. The work was turning them into one
 ### Wind
 - **NOAA HRRR (3 km, hourly):** the newest 48-hour run, at 10 m and 80 m. The difference between them gives shear speed and angle.
 - **NOAA GFS (0.25°)** and the **NWS hourly forecast**, used beyond HRRR's range.
+- **UW WRF (1.33 km):** the University of Washington runs a high-resolution model of Puget Sound, the most local wind forecast available, but it's published only as map images on a webpage, not as data. I scraped the maps and digitised them back into numbers: each image georeferenced to the chart, wind speed and direction decoded from the pixels, and resampled onto a 44 × 102 grid over the race area for every forecast frame. Spot checks against the source maps came out within about ±2.5 kn and ±10°. It's available in the plotter as a wind-model option next to HRRR.
 - **Scoring the sources:** I scored each one against every station with wind in the chart area (`scripts/source_eval.py`): HRRR at different lead times, an average of recent HRRR runs, GFS as is, and GFS with a shoreline and terrain model on top. HRRR scored best, so it's the default wind; past the end of the HRRR run, the plotter switches to the hourly NWS forecast.
 - **What-if control:** turns and scales the forecast field, to see how the picture changes if the real wind differs from the forecast.
 
@@ -59,9 +60,9 @@ The merge happens on a common grid and clock. Boat speed comes from the wind *re
 ## Routing: isochrones and the planning tools
 
 <img src="media/current.jpg" width="49%" alt="Current speed layer with current arrows"> <img src="media/wind.jpg" width="49%" alt="HRRR 10 m wind layer">
-<img src="media/tackrule.jpg" width="49%" alt="Tack rule layer from stochastic dynamic programming"> <img src="media/routecost.jpg" width="49%" alt="Route cost layer: time lost by sailing through each point">
+<img src="media/upwind_sog.jpg" width="49%" alt="Upwind speed over ground on course 1's windward leg"> <img src="media/downwind_sog.jpg" width="49%" alt="Downwind speed over ground on course 1's leeward leg">
 
-*Top: current speed and the HRRR 10 m wind. Bottom: the tack rule, and route cost (time lost by sailing through each point compared with the fastest route).*
+*Top: current speed and the HRRR 10 m wind. Bottom: speed over ground on course 1, upwind to the windward mark (left) and downwind on the leeward leg (right), with wind, current and the J/105 polar combined. Brighter is faster, and the numbered dots are minutes along the fastest route.*
 
 **Isochrone routing** is how offshore routing software such as Expedition, PredictWind and qtVlm plans a passage. From the start, work out everywhere the boat could be after one time step on every heading. Keep only the outer edge, the isochrone, and step again from it until you reach the mark. Tracing back through the steps gives the fastest route.
 
@@ -73,8 +74,21 @@ Those tools are built for ocean passages with a single weather file. This race i
   - Shifts are modelled as a random, damped oscillation (±6° by default).
   - The router can plan through one shift pattern, or run **Monte Carlo races** (100 by default) to see which side of the course wins most often.
   - A **27-wind sweep** reruns the routing for 27 different winds.
-- **Tack rule:** a policy from **stochastic dynamic programming**. For each place, board and wind shift, it says whether to tack. A Monte Carlo boat follows it so you can check it against the routed tracks.
 - **Route cost and forced via points:** the time lost by going anywhere other than the fastest route. You can click points the route must pass and see the cost of each one.
+
+### Simulating many starts
+
+Course 1's windward mark is set upwind on the day, so I ran its first leg (start to windward mark, with the forecast current) under many different starting conditions.
+
+**27 steady winds:** the forecast direction ±20° in 5° steps, at 80%, 100% and 120% of the forecast strength. The fastest route went right of the straight line in 20 of the 27 and opened on port in 20. It only flipped to starboard-first, left side, when the wind veered 10° or more.
+
+![Fastest route for 27 different starting winds](media/mc_winds.jpg)
+
+**100 races through random shifts:** each race draws its own shift pattern (about ±6°, turning over roughly every 8 minutes) around the same forecast. Then each opening plan is scored against the winner. Winners opened on port 57% of the time, and the winning time was 7:36–7:56. Holding the first board for 10 minutes lost least on average (11 s behind the winner), and tacking on every small header was the worst plan, 45–49 s behind.
+
+![Monte Carlo results: opening plans ranked by average time behind the winner](media/mc_plans.jpg)
+
+The takeaway for a leg like this: the current makes the right side pay in most winds, and holding a board beats chasing small shifts.
 
 The goal was intuition, not a route to follow: knowing before the regatta where the current turns first, which shores pay in which tide, and how big a shift has to be before it's worth tacking for.
 
